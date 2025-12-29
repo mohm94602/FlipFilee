@@ -17,7 +17,7 @@ const getPageTitle = (path: string) => {
 
     switch (`/${pathSegments[0]}`) {
         case '/about': return 'About FlipFile';
-        case '/report': return 'Report a Problem';
+        case '/contact': return 'Contact Us';
         default: return 'FlipFile';
     }
 }
