@@ -14,7 +14,6 @@ import {
   Image as ImageIcon,
   FileText,
   Info,
-  Mail,
 } from "lucide-react";
 import { AdsenseAd } from "./AdsenseAd";
 import { Card } from "../ui/card";
@@ -23,7 +22,6 @@ const navItems = [
   { href: "/converters/image", label: "Image Converter", icon: ImageIcon },
   { href: "/converters/pdf", label: "PDF Converter", icon: FileText },
   { href: "/about", label: "About", icon: Info },
-  { href: "/contact", label: "Contact Us", icon: Mail },
 ];
 
 export function SidebarNav() {
