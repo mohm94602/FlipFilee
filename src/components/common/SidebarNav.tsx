@@ -15,7 +15,6 @@ import {
   FileText,
   Info,
   Mail,
-  MessageSquareWarning,
 } from "lucide-react";
 import { AdsenseAd } from "./AdsenseAd";
 import { Card } from "../ui/card";
@@ -24,12 +23,7 @@ const navItems = [
   { href: "/converters/image", label: "Image Converter", icon: ImageIcon },
   { href: "/converters/pdf", label: "PDF Converter", icon: FileText },
   { href: "/about", label: "About", icon: Info },
-  { 
-    href: "https://docs.google.com/forms/d/e/1FAIpQLSdy2Ce1bDZrL1WnQ3hEqhQIMYJpYSCz1ZKepirWYsYuk2Rkhw/viewform?usp=dialog", 
-    label: "Report a Problem", 
-    icon: MessageSquareWarning,
-    isExternal: true,
-  },
+  { href: "/contact", label: "Contact Us", icon: Mail },
 ];
 
 export function SidebarNav() {
@@ -56,28 +50,16 @@ export function SidebarNav() {
         <SidebarMenu>
           {navItems.map((item) => (
             <SidebarMenuItem key={item.href}>
-                {item.isExternal ? (
-                    <SidebarMenuButton
-                        asChild
-                        tooltip={{ children: item.label }}
-                    >
-                         <a href={item.href} target="_blank" rel="noopener noreferrer">
-                            <item.icon />
-                            <span>{item.label}</span>
-                        </a>
-                    </SidebarMenuButton>
-                ) : (
-                    <SidebarMenuButton
-                        asChild
-                        isActive={pathname.startsWith(item.href)}
-                        tooltip={{ children: item.label }}
-                    >
-                        <Link href={item.href}>
-                        <item.icon />
-                        <span>{item.label}</span>
-                        </Link>
-                    </SidebarMenuButton>
-                )}
+                <SidebarMenuButton
+                    asChild
+                    isActive={pathname.startsWith(item.href)}
+                    tooltip={{ children: item.label }}
+                >
+                    <Link href={item.href}>
+                    <item.icon />
+                    <span>{item.label}</span>
+                    </Link>
+                </SidebarMenuButton>
             </SidebarMenuItem>
           ))}
         </SidebarMenu>
